@@ -37,14 +37,14 @@ describe "PKI Integration" do
 
       server_context.cert = certificate
       server_context.key = key
-      server_context.ssl_version = :TLSv1
+      server_context.min_version = OpenSSL::SSL::TLS1_VERSION
       server_context.verify_mode =  OpenSSL::SSL::VERIFY_NONE
 
       client_store = OpenSSL::X509::Store.new
       client_store.add_cert(certificate)
       client_context.cert_store = client_store
       client_context.verify_mode = OpenSSL::SSL::VERIFY_PEER
-      client_context.ssl_version = :TLSv1
+      client_context.min_version = OpenSSL::SSL::TLS1_VERSION
 
       ssl_server = OpenSSL::SSL::SSLServer.new(server, server_context)
       Thread.new do
