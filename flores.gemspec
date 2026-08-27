@@ -19,4 +19,7 @@ Gem::Specification.new do |spec|
 
   spec.authors = ["Jordan Sissel"]
   spec.email = ["jls@semicomplete.com"]
+
+  # Requires OpenSSL::SSL::SSLContext#min_version=
+  spec.add_dependency 'openssl', '>=2.1.0'
 end
